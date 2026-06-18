@@ -1,0 +1,33 @@
+{
+  "name": "proyecto-inmuebles-api",
+  "version": "1.0.0",
+  "description": "API de búsqueda de inmuebles Mercado Libre Argentina - Detecta oportunidades inmobiliarias",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "mercado-libre",
+    "inmuebles",
+    "argentina",
+    "api",
+    "busqueda",
+    "real-estate"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

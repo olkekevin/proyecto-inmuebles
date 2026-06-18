@@ -1,0 +1,207 @@
+# 📌 EJEMPLOS DE BÚSQUEDAS
+
+## Copiar y pegar en el navegador o Postman
+
+### 1️⃣ Ver todos los barrios disponibles
+```
+http://localhost:3000/api/barrios
+```
+
+### 2️⃣ Ver filtros y ordenamientos disponibles
+```
+http://localhost:3000/api/filtros-disponibles
+```
+
+### 3️⃣ Ver status de la API
+```
+http://localhost:3000/api/status
+```
+
+---
+
+## 🔍 BÚSQUEDAS POR BARRIO
+
+### Buscar SOLO en Palermo, ordenado por mejor precio/m²
+```
+http://localhost:3000/api/buscar?barrios=palermo&ordenar=valor_m2_asc
+```
+
+### Buscar SOLO en Recoleta, más recientes primero
+```
+http://localhost:3000/api/buscar?barrios=recoleta&ordenar=reciente
+```
+
+### Buscar SOLO en Caballito, ordenado por precio menor a mayor
+```
+http://localhost:3000/api/buscar?barrios=caballito&ordenar=precio_asc
+```
+
+---
+
+## 🏘️ BÚSQUEDAS EN MÚLTIPLES BARRIOS
+
+### Buscar en Palermo Y Recoleta (zonas premium)
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta&ordenar=valor_m2_asc
+```
+
+### Buscar en San Telmo, La Boca Y Barracas (zonas bohemias)
+```
+http://localhost:3000/api/buscar?barrios=san-telmo,la-boca&ordenar=precio_asc
+```
+
+### Buscar en Belgrano Y Caballito (zonas residenciales)
+```
+http://localhost:3000/api/buscar?barrios=belgrano,caballito&ordenar=valor_m2_asc
+```
+
+### Buscar en TODOS los barrios
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta,san-telmo,belgrano,caballito,la-boca,villa-crespo,almagro,flores,floresta&ordenar=valor_m2_asc
+```
+
+---
+
+## 📊 BÚSQUEDAS POR ORDENAMIENTO
+
+### Immuebles MÁS RECIENTES (últimas 24hs)
+```
+http://localhost:3000/api/buscar?barrios=palermo&ordenar=reciente
+```
+
+### Inmuebles MÁS BARATOS
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta&ordenar=precio_asc
+```
+
+### Inmuebles MÁS CAROS
+```
+http://localhost:3000/api/buscar?barrios=belgrano&ordenar=precio_desc
+```
+
+### Mejor RELACIÓN PRECIO/M² (OPORTUNIDADES)
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta,san-telmo&ordenar=valor_m2_asc
+```
+
+### PEOR relación precio/m² (más caros por metro)
+```
+http://localhost:3000/api/buscar?barrios=palermo&ordenar=valor_m2_desc
+```
+
+---
+
+## 🎯 BÚSQUEDAS ESTRATÉGICAS
+
+### Buscar OPORTUNIDADES en zona cara (Palermo/Recoleta)
+### → Detecta propiedades debajo del mercado
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta&ordenar=valor_m2_asc
+```
+
+### Buscar ZONAS EMERGENTES (San Telmo, Villa Crespo)
+### → Nuevas oportunidades de inversión
+```
+http://localhost:3000/api/buscar?barrios=san-telmo,villa-crespo,almagro&ordenar=reciente
+```
+
+### Buscar PROPIEDADES GRANDES (mejor relación precio/m² en casas)
+### → Filtra por m² en el resultado
+```
+http://localhost:3000/api/buscar?barrios=belgrano,flores&ordenar=valor_m2_asc
+```
+
+---
+
+## 💾 GUARDAR RESULTADOS
+
+### Con Postman:
+1. Abre Postman (https://www.postman.com/)
+2. Copia la URL de búsqueda
+3. Presiona "Send"
+4. Haz click "Save Response"
+
+### Con navegador:
+1. Copia la URL en una pestaña
+2. Click derecho → "Guardar página como"
+3. Guarda como JSON
+
+---
+
+## 🔄 AUTOMATIZAR BÚSQUEDAS
+
+### Crear script que busque automáticamente cada hora:
+
+```javascript
+// Guardar como buscar-automatico.js
+const fetch = require('node-fetch');
+
+async function buscarOportunidades() {
+  const url = 'http://localhost:3000/api/buscar?barrios=palermo,recoleta&ordenar=valor_m2_asc';
+  
+  const response = await fetch(url);
+  const datos = await response.json();
+  
+  console.log(`Encontradas ${datos.total} propiedades`);
+  datos.resultados.forEach(prop => {
+    if (prop.precio_por_m2 < 5000) { // Oportunidades < $5000/m²
+      console.log(`✨ OPORTUNIDAD: ${prop.titulo} - $${prop.precio_por_m2}/m²`);
+    }
+  });
+}
+
+// Ejecutar cada hora
+setInterval(buscarOportunidades, 3600000);
+buscarOportunidades(); // Ejecutar ahora
+```
+
+Ejecuta:
+```bash
+node buscar-automatico.js
+```
+
+---
+
+## 📱 PROBANDO CON HERRAMIENTAS
+
+### Con cURL (línea de comando):
+```bash
+curl "http://localhost:3000/api/buscar?barrios=palermo&ordenar=valor_m2_asc"
+```
+
+### Con Postman (GUI):
+1. Descarga: https://www.postman.com/
+2. Abre un nuevo Request
+3. GET → pega la URL
+4. Send
+
+### Con Thunder Client (VS Code):
+1. Instala extensión "Thunder Client"
+2. Click en Thunder Client en VS Code
+3. Pega la URL
+4. Click "Send"
+
+---
+
+## 🚀 TIPS AVANZADOS
+
+### Agregar a favoritos del navegador
+```
+http://localhost:3000/api/buscar?barrios=palermo,recoleta&ordenar=valor_m2_asc
+```
+
+### Crear tabla en Excel
+1. Abre Excel
+2. Data → From Web
+3. Pega la URL
+4. Transforma el JSON a tabla
+
+### Visualizar en Power BI
+1. Power BI Desktop
+2. Get Data → Web
+3. Pega URL
+4. Crea dashboard
+
+---
+
+**¡Ahora sí, a buscar oportunidades! 🏆**
